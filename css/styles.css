@@ -1,0 +1,430 @@
+/* Custom CSS for Cybersecurity-themed Scanner */
+
+/* Matrix Rain Animation */
+#matrix-bg {
+    background: linear-gradient(to bottom, transparent, #00ff41, transparent);
+    background-size: 20px 100vh;
+    animation: matrix 20s linear infinite;
+}
+
+/* Keyframe Animations */
+@keyframes glow {
+    0% {
+        text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41, 0 0 15px #00ff41;
+    }
+    100% {
+        text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41, 0 0 30px #00ff41;
+    }
+}
+
+@keyframes scan {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+
+@keyframes matrix {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+@keyframes typewriter {
+    0% { width: 0ch; }
+    100% { width: 25ch; }
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+@keyframes progress-glow {
+    0% {
+        box-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41, inset 0 0 10px #00ff41;
+    }
+    100% {
+        box-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41, inset 0 0 20px #00ff41;
+    }
+}
+
+@keyframes pulse-border {
+    0% { border-color: rgba(0, 255, 65, 0.3); }
+    50% { border-color: rgba(0, 255, 65, 0.8); }
+    100% { border-color: rgba(0, 255, 65, 0.3); }
+}
+
+/* Text Effects */
+.glow-text {
+    text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41, 0 0 15px #00ff41;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.typewriter {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #00ff41;
+    width: 0ch;
+    animation: typewriter 3s steps(25) forwards, blink 1s infinite step-end;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #00ff41, #0066ff);
+    border-radius: 4px;
+    box-shadow: 0 0 5px #00ff41;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #0066ff, #9d00ff);
+}
+
+/* Button Effects */
+.glow-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.glow-button:hover {
+    box-shadow: 
+        0 0 10px #00ff41,
+        0 0 20px #00ff41,
+        0 0 30px #00ff41,
+        inset 0 0 10px rgba(0, 255, 65, 0.1);
+    transform: translateY(-2px);
+}
+
+.glow-button::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(0, 255, 65, 0.1),
+        transparent
+    );
+    transform: rotate(45deg);
+    transition: all 0.5s;
+}
+
+.glow-button:hover::before {
+    animation: scan 2s linear infinite;
+}
+
+/* Progress Bar Glow */
+.progress-bar-glow {
+    box-shadow: 0 0 10px #00ff41, 0 0 20px #0066ff;
+    animation: progress-glow 2s ease-in-out infinite alternate;
+}
+
+/* Custom Checkbox */
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(0, 255, 65, 0.3);
+    border-radius: 3px;
+    position: relative;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+input[type="checkbox"]:checked + .checkbox-custom {
+    background: linear-gradient(45deg, #00ff41, #0066ff);
+    border-color: #00ff41;
+    box-shadow: 0 0 10px #00ff41;
+}
+
+input[type="checkbox"]:checked + .checkbox-custom::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: black;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* File Upload Animation */
+#dropZone.drag-over {
+    border-color: #00ff41 !important;
+    background-color: rgba(0, 255, 65, 0.1) !important;
+    box-shadow: 
+        0 0 20px rgba(0, 255, 65, 0.3),
+        inset 0 0 20px rgba(0, 255, 65, 0.1);
+    animation: pulse-border 1s infinite;
+}
+
+/* File List Items */
+.file-item {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 255, 65, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.file-item:hover {
+    border-color: #00ff41;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+.file-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 255, 65, 0.1),
+        transparent
+    );
+    transition: left 0.5s;
+}
+
+.file-item:hover::before {
+    left: 100%;
+}
+
+/* Scan Steps Animation */
+.scan-step {
+    opacity: 0.5;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-left: 3px solid rgba(0, 255, 65, 0.3);
+    margin-bottom: 4px;
+}
+
+.scan-step.active {
+    opacity: 1;
+    border-left-color: #00ff41;
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+}
+
+.scan-step.completed {
+    opacity: 0.7;
+    border-left-color: #0066ff;
+    color: #0066ff;
+}
+
+/* Threat Level Indicators */
+.threat-level-low {
+    color: #00ff41;
+    text-shadow: 0 0 5px #00ff41;
+}
+
+.threat-level-medium {
+    color: #ffaa00;
+    text-shadow: 0 0 5px #ffaa00;
+}
+
+.threat-level-high {
+    color: #ff4400;
+    text-shadow: 0 0 5px #ff4400;
+}
+
+.threat-level-critical {
+    color: #ff0044;
+    text-shadow: 0 0 5px #ff0044;
+    animation: glow 1s ease-in-out infinite alternate;
+}
+
+/* Results Panel */
+.result-item {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 255, 65, 0.3);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.result-item:hover {
+    border-color: #00ff41;
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+}
+
+/* Loading Spinner Enhancement */
+.loading-spinner {
+    border: 4px solid rgba(0, 255, 65, 0.3);
+    border-top: 4px solid #00ff41;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Terminal Window Effect */
+.terminal-window {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid #00ff41;
+    border-radius: 8px;
+    box-shadow: 
+        0 0 20px rgba(0, 255, 65, 0.3),
+        inset 0 0 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.terminal-window::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(to right, #ff5f56, #ffbd2e, #27ca3f);
+    border-radius: 8px 8px 0 0;
+    opacity: 0.8;
+}
+
+/* Scan Line Effect */
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ff41, transparent);
+    animation: scan 2s linear infinite;
+}
+
+/* Glitch Effect */
+.glitch {
+    position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+.glitch::before {
+    animation: glitch-1 0.5s infinite;
+    color: #ff00ff;
+    z-index: -1;
+}
+
+.glitch::after {
+    animation: glitch-2 0.5s infinite;
+    color: #00ffff;
+    z-index: -2;
+}
+
+@keyframes glitch-1 {
+    0%, 14%, 15%, 49%, 50%, 99%, 100% { transform: translate(0); }
+    15%, 49% { transform: translate(-2px, -1px); }
+    50%, 99% { transform: translate(1px, -2px); }
+}
+
+@keyframes glitch-2 {
+    0%, 20%, 21%, 62%, 63%, 99%, 100% { transform: translate(0); }
+    21%, 62% { transform: translate(1px, 1px); }
+    63%, 99% { transform: translate(-1px, 2px); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .glow-text {
+        font-size: 1.5rem;
+    }
+    
+    .typewriter {
+        font-size: 1.2rem;
+    }
+    
+    #dropZone {
+        padding: 2rem 1rem;
+    }
+    
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* Dark Theme Enhancements */
+body {
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(0, 255, 65, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(0, 102, 255, 0.1) 0%, transparent 50%);
+}
+
+/* Custom Focus States */
+button:focus,
+input:focus,
+select:focus {
+    outline: 2px solid #00ff41;
+    outline-offset: 2px;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+/* Hover Animations for Interactive Elements */
+.interactive-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 255, 65, 0.2);
+}
+
+/* Status Indicators */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.status-online {
+    background: rgba(0, 255, 65, 0.2);
+    color: #00ff41;
+    border: 1px solid rgba(0, 255, 65, 0.3);
+}
+
+.status-scanning {
+    background: rgba(255, 170, 0, 0.2);
+    color: #ffaa00;
+    border: 1px solid rgba(255, 170, 0, 0.3);
+}
+
+.status-offline {
+    background: rgba(255, 68, 68, 0.2);
+    color: #ff4444;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+}
